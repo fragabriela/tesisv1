@@ -63,12 +63,12 @@ return [
     |
     */
 
-    'logo' => '<b>Admin</b>LTE',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+    'logo' => '<b>UC</b> Caacupé',
+    'logo_img' => 'img/catolica-caacupe.jpg',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Admin Logo',
+    'logo_img_alt' => 'Universidad Católica Caacupé',
 
     /*
     |--------------------------------------------------------------------------
@@ -84,13 +84,13 @@ return [
     */
 
     'auth_logo' => [
-        'enabled' => false,
+        'enabled' => true,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-            'alt' => 'Auth Logo',
-            'class' => '',
-            'width' => 50,
-            'height' => 50,
+            'path' => 'img/catolica-caacupe.jpg',
+            'alt' => 'Universidad Católica Caacupé',
+            'class' => 'img-circle',
+            'width' => 80,
+            'height' => 80,
         ],
     ],
 
@@ -113,8 +113,8 @@ return [
         'enabled' => true,
         'mode' => 'fullscreen',
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-            'alt' => 'AdminLTE Preloader Image',
+            'path' => 'img/catolica-caacupe.jpg',
+            'alt' => 'Universidad Católica Caacupé',
             'effect' => 'animation__shake',
             'width' => 60,
             'height' => 60,
@@ -349,6 +349,12 @@ return [
             'can' => 'ver tesis',
         ],
         [
+            'text' => 'Seguimiento académico',
+            'route' => 'seguimiento.index',
+            'icon' => 'fas fa-fw fa-calendar-alt',
+            'can' => 'ver seguimiento',
+        ],
+        [
             'text' => 'Documentos Colaborativos',
             'url' => 'documento',
             'icon' => 'fas fa-fw fa-file-word',
@@ -362,35 +368,6 @@ return [
             'icon' => 'fas fa-fw fa-project-diagram',
             'can' => 'ver proyectos',
         ],
-        // [
-        //     'text' => 'Monitor de Proyectos',
-        //     'route' => 'proyectos.monitor',
-        //     'icon' => 'fas fa-fw fa-server',
-        //     'can' => 'monitorear proyectos',
-        // ],
-        // [
-        //     'text' => 'Diagnóstico de Docker',
-        //     'route' => 'proyectos.docker-troubleshoot',
-        //     'icon' => 'fab fa-fw fa-docker',
-        //     'can' => 'configurar proyectos',
-        // ],
-        
-        ['header' => 'HERRAMIENTAS DE DESARROLLO', 'can' => 'ver dashboard'],
-        [
-            'text' => 'Monitor de Formularios',
-            'url' => 'debug/form-monitor',
-            'icon' => 'fas fa-fw fa-bug',
-            'can' => 'ver dashboard',
-            'label' => 'NUEVO',
-            'label_color' => 'success',
-        ],
-        [
-            'text' => 'Diagnóstico DB',
-            'url' => 'debug/database-diagnostic',
-            'icon' => 'fas fa-fw fa-database',
-            'can' => 'ver dashboard',
-        ],
-
         ['header' => 'REPORTES'],
         [
             'text' => 'Exportar Datos',
@@ -462,6 +439,11 @@ return [
         ],
         
         ['header' => 'CONFIGURACIÓN'],
+        [
+            'text' => 'Cambiar contraseña',
+            'route' => 'perfil.password.edit',
+            'icon' => 'fas fa-fw fa-lock',
+        ],
         [
             'text' => 'Usuarios',
             'url' => 'admin/users',

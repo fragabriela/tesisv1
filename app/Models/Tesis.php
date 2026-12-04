@@ -76,6 +76,11 @@ class Tesis extends Model
         return $this->hasMany(Documento::class, 'tesis_id');
     }
 
+    public function seguimientos()
+    {
+        return $this->hasMany(SeguimientoTesis::class, 'tesis_id')->orderBy('fecha');
+    }
+
     /**
      * Get the project backups for this tesis.
      */

@@ -3,7 +3,14 @@
 @section('title', 'Dashboard')
 
 @section('content_header')
-    <h1>Panel de Control</h1>
+    <div class="d-flex justify-content-between align-items-center">
+        <h1>Panel de Control</h1>
+        @role('tutor')
+            <a href="{{ route('tutor.mis-alumnos') }}" class="btn btn-primary">
+                <i class="fas fa-user-graduate mr-1"></i> Ver mis alumnos
+            </a>
+        @endrole
+    </div>
 @stop
 
 @section('content')

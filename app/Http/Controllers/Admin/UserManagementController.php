@@ -8,6 +8,7 @@ use App\Models\Alumno;
 use App\Models\Tutor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
@@ -148,10 +149,13 @@ class UserManagementController extends Controller
         }
 
         try {
+            return DB::transaction(function () use ($request, $id) {
             $user = User::with(['alumno', 'tutor'])->findOrFail($id);
 
             // Handle Alumno Association (1:1 relationship with user)
-            if ($request->filled('alumno_ids') && count($request->alumno_ids) > 0) {
+            // alumno_ids also represents the students assigned to a tutor. Do not
+            // accidentally turn the tutor's user into the first selected student.
+            if ($user->hasRole('alumno') && $request->filled('alumno_ids') && count($request->alumno_ids) > 0) {
                 // For the User-Alumno relationship (1:1), associate with the first selected alumno
                 $firstAlumnoId = $request->alumno_ids[0];
                 
@@ -162,13 +166,13 @@ class UserManagementController extends Controller
                 $alumno = Alumno::findOrFail($firstAlumnoId);
                 $alumno->user_id = $user->id;
                 $alumno->save();
-            } else {
+            } elseif ($user->hasRole('alumno')) {
                 // Remove alumno association
                 Alumno::where('user_id', $user->id)->update(['user_id' => null]);
             }
 
             // Handle Tutor Association and Multiple Alumnos
-            if ($request->tutor_id) {
+            if ($user->hasRole('tutor') && $request->tutor_id) {
                 $tutor = Tutor::findOrFail($request->tutor_id);
                 
                 // Associate user with tutor (1:1)
@@ -184,7 +188,7 @@ class UserManagementController extends Controller
                     // Remove all alumno associations for this tutor
                     $tutor->alumnos()->detach();
                 }
-            } else {
+            } elseif ($user->hasRole('tutor')) {
                 // Remove tutor association
                 $oldTutor = Tutor::where('user_id', $user->id)->first();
                 if ($oldTutor) {
@@ -208,6 +212,7 @@ class UserManagementController extends Controller
                     'tutor_alumnos_count' => $user->tutor ? $user->tutor->alumnos->count() : 0
                 ]
             ]);
+            });
         } catch (\Exception $e) {
             return response()->json([
                 'error' => 'Error al actualizar asociaciones: ' . $e->getMessage()

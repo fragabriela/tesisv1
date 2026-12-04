@@ -8,6 +8,7 @@ use Tests\TestCase;
 use App\Models\User;
 use App\Models\Alumno;
 use App\Models\Tutor;
+use App\Models\Carrera;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
@@ -40,9 +41,13 @@ class ProyectoControllerTest extends TestCase
     /** @test */
     public function it_validates_estado_field_correctly()
     {
-        $this->withoutExceptionHandling();
-        
         // Create dependencies
+        $carrera = Carrera::create([
+            'nombre' => 'Carrera de prueba',
+            'descripcion' => 'Carrera usada por la prueba',
+            'activo' => true,
+        ]);
+
         $alumno = Alumno::create([
             'nombre' => 'Test',
             'apellido' => 'Student',
@@ -51,7 +56,7 @@ class ProyectoControllerTest extends TestCase
             'cedula' => 'TEST123',
             'matricula' => 'MAT123',
             'fecha_nacimiento' => '2000-01-01',
-            'id_carrera' => 1, // This would normally need to be created first
+            'id_carrera' => $carrera->id,
             'estado' => 'activo'
         ]);
 

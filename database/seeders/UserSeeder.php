@@ -30,6 +30,8 @@ class UserSeeder extends Seeder
             'eliminar alumnos',
             'exportar alumnos',
             'importar alumnos',
+            'ver alumnos asignados',
+            'ver seguimiento',
             
             // Carreras
             'ver carreras',
@@ -100,6 +102,7 @@ class UserSeeder extends Seeder
             $coordinadorRole->syncPermissions([
                 'ver dashboard',
                 'ver alumnos',
+                'ver seguimiento',
                 'crear alumnos',
                 'editar alumnos',
                 'exportar alumnos',
@@ -130,6 +133,8 @@ class UserSeeder extends Seeder
         if ($tutorRole->permissions()->count() == 0) {
             $tutorRole->syncPermissions([
                 'ver dashboard',
+                'ver alumnos asignados',
+                'ver seguimiento',
                 'ver tesis',
                 'editar tesis',
                 'ver documentos',
@@ -144,6 +149,7 @@ class UserSeeder extends Seeder
         $alumnoRole = Role::firstOrCreate(['name' => 'alumno']);
         if ($alumnoRole->permissions()->count() == 0) {
             $alumnoRole->syncPermissions([
+                'ver seguimiento',
                 'ver tesis',
                 'editar tesis',
                 'ver documentos',

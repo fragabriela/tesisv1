@@ -9,6 +9,9 @@ use App\Http\Controllers\TesisController;
 use App\Http\Controllers\MiFormularioController;
 use App\Http\Controllers\CarreraController;
 use App\Http\Controllers\TutorController;
+use App\Http\Controllers\MisAlumnosController;
+use App\Http\Controllers\SeguimientoTesisController;
+use App\Http\Controllers\PasswordController;
 // Test routes
 require __DIR__.'/test-backup.php';
 require __DIR__.'/test-docker.php';
@@ -433,6 +436,26 @@ Route::post('/debug-carrera-store', function (Illuminate\Http\Request $request) 
 
 // Dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware('permission:ver dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/perfil/contrasena', [PasswordController::class, 'edit'])->name('perfil.password.edit');
+    Route::put('/perfil/contrasena', [PasswordController::class, 'update'])->name('perfil.password.update');
+});
+
+Route::middleware(['auth', 'role.access:tutor'])->group(function () {
+    Route::get('mis-alumnos', [MisAlumnosController::class, 'index'])->name('tutor.mis-alumnos');
+});
+
+Route::middleware(['auth', 'role.access:administrador,coordinador,tutor,alumno'])->prefix('seguimiento')->name('seguimiento.')->group(function () {
+    Route::get('/', [SeguimientoTesisController::class, 'index'])->name('index');
+    Route::get('/eventos', [SeguimientoTesisController::class, 'events'])->name('events');
+});
+
+Route::middleware(['auth', 'role.access:administrador,coordinador'])->prefix('seguimiento')->name('seguimiento.')->group(function () {
+    Route::post('/', [SeguimientoTesisController::class, 'store'])->name('store');
+    Route::put('/{seguimiento}', [SeguimientoTesisController::class, 'update'])->name('update');
+    Route::delete('/{seguimiento}', [SeguimientoTesisController::class, 'destroy'])->name('destroy');
+});
 
 // Legacy routes
 Route::get('/enviar-formulario', [MiFormularioController::class, 'index']);
